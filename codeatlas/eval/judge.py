@@ -55,7 +55,15 @@ def judge_answer(
         data = json.loads(match.group(0)) if match else None
     except json.JSONDecodeError:
         data = None
-    if truncated or not isinstance(data, dict) or "claims" not in data:
+    valid = (
+        isinstance(data, dict)
+        and type(data.get("claims")) is int
+        and type(data.get("supported")) is int
+        and data["claims"] >= 0
+        and 0 <= data["supported"] <= data["claims"]
+        and (data.get("correct") is None or type(data.get("correct")) is bool)
+    )
+    if truncated or not valid:
         error = "judge_truncated" if truncated else "judge_unparseable"
         return {
             "faithfulness": None,
@@ -66,10 +74,11 @@ def judge_answer(
             "judge_error": error,
             "raw": resp.text,
         }
-    claims = int(data.get("claims") or 0)
-    supported = int(data.get("supported") or 0)
+    claims = data["claims"]
+    supported = data["supported"]
     return {
-        "faithfulness": 1.0 if claims == 0 else min(1.0, supported / claims),
+        # An answer with no factual claims is not evidence of perfect faithfulness.
+        "faithfulness": None if claims == 0 else supported / claims,
         "correct": data.get("correct"),
         "judge_tokens": tokens,
         "judge_usage": resp.usage,

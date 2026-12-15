@@ -47,6 +47,10 @@ These were **not run**:
 All of these are ready for anyone with model access (Amazon Bedrock, Azure OpenAI, the Anthropic API or a
 local Ollama model). Every number in this README is a retrieval measurement from a committed report.
 
+## Deployment and answer-quality status
+
+See [Architecture, deployment and answer-quality status](docs/ARCHITECTURE-AND-QUALITY-STATUS.md) for the architecture diagram and evidence boundaries. Retrieval benchmarks (recall@k, MRR and impact-question recall) are not LLM answer-quality measurements. AWS and Azure infrastructure templates are validated in CI but have not been deployed; no live cloud deployment is claimed. The LLM-judge harness has not produced judged faithfulness, citation-precision, refusal-accuracy or answer-accuracy results because reference answers still require review.
+
 ## What the name means
 
 **CodeAtlas** combines two ideas:

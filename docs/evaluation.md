@@ -133,6 +133,12 @@ threshold that best separates answerable from unanswerable dev questions (balanc
 
 They rest on only 7 unanswerable dev questions. See the README's Limitations.
 
+### Judge verdict validation
+
+The judge output is accepted only when `claims` and `supported` are non-negative integers, `supported <= claims`, and `correct` is a boolean or null. Truncated, malformed or out-of-range verdicts are recorded as judge errors and are excluded from the quality averages. A verdict containing zero factual claims has **undefined faithfulness** (`null`), not a perfect score. This prevents an empty answer from inflating the faithfulness result.
+
+The offline fake-provider tests validate parsing and aggregation behavior only. They are not answer-quality evidence for a real model. A real judged report still requires reviewed references, an explicitly selected provider/model, budget approval and retained run metadata.
+
 ## Answer quality (not run)
 
 No judged run has been made: the reference answers are not reviewed yet.

@@ -126,7 +126,7 @@ def test_eval_records_errors_per_question_and_keeps_going(settings, repo):
     assert [r.id for r in failed] == ["order-endpoint-callers"]
     assert failed[0].error.startswith("throttled: ThrottlingException")
     assert report.summary()["errors"] == 1
-    assert sum(1 for r in report.items if r.answer is not None) == 3  # the other questions were answered
+    assert sum(1 for r in report.items if r.answer is not None) == 4  # the other questions were answered
 
 
 def test_bedrock_uses_the_configured_aws_profile(tmp_path, monkeypatch):

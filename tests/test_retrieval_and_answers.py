@@ -232,7 +232,7 @@ def test_truncated_answers_are_flagged_in_ask_stream_and_eval(settings, repo):
     assert done[0]["data"]["truncated"] is True
 
     report = evaluate(atlas, load_eval_set(FIXTURE_EVAL), RetrievalConfig.parse("hybrid", k=5), with_answers=True)
-    assert report.summary()["answers_truncated"] == 4  # the fake LLM answers every question
+    assert report.summary()["answers_truncated"] == 5  # the fake LLM answers every question
     assert all(r.answer_truncated for r in report.items)
 
 

@@ -141,7 +141,7 @@ The offline fake-provider tests validate parsing and aggregation behavior only. 
 
 ## Answer quality (not run)
 
-No judged run has been made: the reference answers are not reviewed yet.
+No judged run has been made: the reference answers are not reviewed yet. Retrieval-only metrics are not evidence of generated-answer faithfulness or correctness. The LLM judge uses only reviewed reference answers and reports malformed or truncated judgments as errors rather than scores.
 
 LLM-judged faithfulness, citation precision and refusal accuracy for the `quality` setup on the test split
 are measured with `scripts/run-judge.ps1` / `scripts/run-judge.sh`. These scripts:

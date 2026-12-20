@@ -56,7 +56,7 @@ def test_judge_check_reports_both_calls_and_the_estimate(cli, tmp_path):
     assert "setup quality (bm25+graph, k=3)" in result.output
     assert "answer stop_reason=end_turn" in result.output and "truncated=False" in result.output
     assert "judge  stop_reason=end_turn" in result.output and "judge_error=None" in result.output
-    assert "estimate: 2 pass(es) x (4 answers + 3 verdicts)" in result.output
+    assert "estimate: 2 pass(es) x (5 answers + 3 verdicts)" in result.output
 
     assert cli("judge-check", str(FIXTURE_EVAL), "--budget", "0.0001").exit_code == 4
     assert cli("judge-check", str(with_unreviewed(tmp_path))).exit_code == 2

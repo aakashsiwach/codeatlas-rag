@@ -113,12 +113,12 @@ def test_petclinic_eval_splits_are_well_formed():
 
 def test_evaluate_on_fixture(atlas):
     items = load_eval_set(FIXTURE_EVAL)
-    assert [i.answerable for i in items] == [True, True, True, False]
+    assert [i.answerable for i in items] == [False, True, True, True, False]
 
     hybrid = evaluate(atlas, items, RetrievalConfig.parse("hybrid", k=5))
     graph = evaluate(atlas, items, RetrievalConfig.parse("hybrid+graph", k=5))
     for summary in (hybrid.summary(), graph.summary()):
-        assert summary["questions"] == 4
+        assert summary["questions"] == 5
         assert 0.0 <= summary["recall@5"] <= 1.0
         assert 0.0 <= summary["mrr"] <= 1.0
     impact_item = next(r for r in graph.items if r.id == "customer-impact")
@@ -144,7 +144,7 @@ def test_evaluate_on_fixture(atlas):
     assert weakest[0].expected
 
     metadata = run_metadata(atlas, FIXTURE_EVAL, items)
-    assert metadata["questions"] == 4 and metadata["answerable"] == 3
+    assert metadata["questions"] == 5 and metadata["answerable"] == 3
     assert metadata["embedder"] == "hashing-512" and metadata["chunker"] == "ast"
     assert metadata["index_build"]["files"] > 0
     assert "llm" not in metadata
@@ -185,7 +185,7 @@ def test_cli_index_impact_and_search(tmp_path, repo, monkeypatch):
     assert len(reports) == 1
     assert "## Recall@5 by category" in reports[0].read_text(encoding="utf-8")
     data = json.loads(next(out.glob("eval-*.json")).read_text(encoding="utf-8"))
-    assert data["metadata"]["questions"] == 4
+    assert data["metadata"]["questions"] == 5
     assert [r["summary"]["config"] for r in data["reports"]] == ["bm25", "bm25+graph"]
 
 

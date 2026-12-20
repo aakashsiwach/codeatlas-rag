@@ -1,4 +1,10 @@
 questions:
+  - id: missing-retrieval-evidence
+    question: Which file handles OAuth refresh token rotation?
+    category: unanswerable
+    answerable: false
+    expected_sources: []
+
   - id: payment-retry
     question: Where is the payment retry logic and what triggers it?
     category: locate

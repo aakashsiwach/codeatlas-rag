@@ -14,10 +14,10 @@ keywords = ["rag", "java", "spring-boot", "code-search", "llm", "tree-sitter"]
 dependencies = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
-    "pydantic>=2.6",
+    "pydantic>=2.14.4",
     "pydantic-settings>=2.2",
     "typer>=0.12",
-    "pyyaml>=6.0",
+    "pyyaml>=6.0.4",
     "tree-sitter>=0.23",
     "tree-sitter-java>=0.23",
     "qdrant-client>=1.12",
@@ -28,13 +28,13 @@ dependencies = [
 
 [project.optional-dependencies]
 local = ["sentence-transformers>=3.0"]
-anthropic = ["anthropic>=0.40"]
-openai = ["openai>=1.40"]
-bedrock = ["boto3>=1.34"]
-azure = ["openai>=1.40", "azure-identity>=1.17"]
+anthropic = ["anthropic>=2.14.0"]
+openai = ["openai>=3.60.0"]
+bedrock = ["boto3>=1.44.13"]
+azure = ["openai>=3.60.0", "azure-identity>=1.17"]
 voyage = ["voyageai>=0.3"]
-pdf = ["pypdf>=4.0"]
-dev = ["pytest>=8.0", "httpx>=0.27", "ruff>=0.5"]
+pdf = ["pypdf>=7.2.0"]
+dev = ["pytest>=8.0", "httpx>=0.29.0", "ruff>=0.17.6"]
 all = ["codeatlas[local,anthropic,openai,bedrock,azure,voyage,pdf]"]
 
 [project.scripts]
